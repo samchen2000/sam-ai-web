@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡我 - Sam Chen 的生活探索</title>
+
+    <!-- 引入 Google Fonts 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- 全域設定 --- */
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FDFDFD; /* 主背景色: 雪花白 */
+            color: #6A737D; /* 預設內文顏色: 中性灰 */
+            line-height: 1.7;
+        }
+
+        /* --- 頁首導覽列 --- */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar-brand {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.5rem;
+            color: #2C3E50;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .nav-links a {
+            color: #2C3E50;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #E67E22;
+        }
+
+        /* --- 通用容器與標題樣式 --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* --- Hero Section 樣式 --- */
+        .hero-section {
+            /* 1. 背景圖片設定 */
+            /* 請將 'your-image-url.jpg' 替換成您自己的高畫質圖片網址 */
+            background-image: url('./image/index_image/image-task-unified-1783142426-a6anyg8s.png');
+            background-size: cover; /* 圖片填滿整個區塊 */
+            background-position: center; /* 圖片置中顯示 */
+            height: 40vh; /* 區塊高度佔螢幕可視高度的 90% */
+            
+            /* 2. Flexbox 置中內容 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            /* 3. 為了疊加層，設定相對定位 */
+            position: relative;
+            color: #FDFDFD; /* 設定區塊內文字為雪花白，以確保在深色疊加層上的可讀性 */
+        }
+
+        /* 4. 半透明疊加層 (提升文字可讀性) */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(44, 62, 80, 0.5); /* 使用深灰藍 (#2C3E50) 加上 50% 的透明度 */
+            z-index: 1; /* 確保疊加層在背景圖之上，內容之下 */
+        }
+
+        /* 5. 內容容器 */
+        .hero-content {
+            position: relative; /* 確保內容在疊加層之上 */
+            z-index: 2;
+            max-width: 800px; /* 限制內容最大寬度，避免文字過長 */
+            padding: 0 20px; /* 左右留白 */
+        }
+
+        /* 6. 主標題 (H1) */
+        .hero-title {
+            font-family: 'Noto Serif TC', serif; /* 使用思源宋體 */
+            font-size: 3.8rem; /* 設定大字體尺寸 */
+            font-weight: 600;
+            margin: 0 0 1rem 0; /* 與下方副標題的間距 */
+        }
+
+        /* 7. 副標題 (Tagline) */
+        .hero-tagline {
+            font-size: 1.25rem;
+            font-weight: 400;
+            line-height: 1.6;
+            opacity: 0.9; /* 讓副標題稍微柔和一點 */
+            margin: 0 0 2rem 0; /* 與下方社群連結的間距 */
+        }
+
+        /* 8. 社群連結 */
+        .social-links a {
+            color: #FDFDFD;
+            text-decoration: none;
+            margin: 0 15px; /* 圖示之間的間距 */
+            transition: opacity 0.3s ease; /* 加入平滑過渡效果 */
+        }
+
+        .social-links a:hover {
+            opacity: 0.7; /* 滑鼠懸停時變淡 */
+        }
+
+        .social-links svg {
+            width: 28px; /* 設定圖示大小 */
+            height: 28px;
+        }
+
+        /* --- 響應式設計 (手機版) --- */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 80vh; /* 在手機上稍微降低高度 */
+            }
+            .hero-title {
+                font-size: 2.5rem; /* 縮小主標題字體 */
+            }
+            .hero-tagline {
+                font-size: 1.1rem; /* 縮小副標題字體 */
+            }
+            .social-links svg {
+                width: 24px;
+                height: 24px;
+            }
+            .container {
+                padding: 60px 20px;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                position: static; /* 手機版取消黏貼效果 */
+            }
+        }
+
+        /* --- 通用區塊標題 H2 --- */
+        .section-title {
+            font-family: 'Noto Serif TC', serif;
+            color: #2C3E50; /* 深灰藍 */
+            font-size: 2.5rem;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 50px;
+        }
+
+        /* --- 2. 最新影片區塊 --- */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 比例 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #E67E22; /* 溫暖橘 */
+            color: #FDFDFD;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 30px;
+            transition: background-color 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #d35400; /* 深一點的橘色 */
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- 3. 主題分類區塊 --- */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        .pillar-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.1);
+        }
+        .pillar-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .pillar-card-content {
+            padding: 20px;
+        }
+        .pillar-card-content h3 {
+            font-family: 'Noto Serif TC', serif;
+            color: #2C3E50;
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        .pillar-card-content p {
+            font-size: 0.95rem;
+            margin: 0;
+            color: #6A737D;
+        }
+        .pillar-card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- 4. 精選筆記區塊 --- */
+        .articles-list {
+            display: grid;
+            gap: 40px;
+        }
+        .article-item {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            align-items: center;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .article-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .article-item h3 {
+            font-family: 'Noto Serif TC', serif;
+            color: #2C3E50;
+            font-size: 1.6rem;
+            margin: 0 0 10px 0;
+        }
+        .article-item p {
+            margin: 0 0 15px 0;
+        }
+        .article-item a {
+            color: #E67E22;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* --- 5. 關於我區塊 --- */
+        #about {
+            background-color: #FFFBE6; /* 淡米黃 */
+        }
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-wrapper img {
+            width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .about-content p {
+            font-size: 1.1rem;
+            color: #2C3E50;
+        }
+
+        /* --- 6. 頁尾區塊 --- */
+        .footer {
+            background-color: #2C3E50;
+            color: #FDFDFD;
+            padding: 60px 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-col h4 {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        .footer-col a {
+            color: #FDFDFD;
+            text-decoration: none;
+            margin: 0 10px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        .footer-col a:hover {
+            opacity: 1;
+        }
+        .footer-col p {
+            margin: 0;
+            opacity: 0.8;
+        }
+        .footer-socials svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* --- 更多響應式設計 --- */
+        @media (max-width: 992px) {
+            .pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .article-item {
+                grid-template-columns: 200px 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            .pillars-grid, .article-item, .about-wrapper, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .article-item {
+                text-align: center;
+            }
+            .about-wrapper {
+                text-align: center;
+                gap: 30px;
+            }
+            .about-wrapper img {
+                width: 180px;
+                margin: 0 auto;
+            }
+            .footer-grid {
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="navbar-brand">Sam Chen 的生活探索</a>
+        <nav class="nav-links">
+            <a href="index.html#about">關於我</a>
+            <a href="index.html#pillars">主題分類</a>
+            <a href="#">旅遊筆記</a>
+            <a href="#">聯絡我</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="title-wrapper">
+            <h1 class="page-title">建構中</h1>
+        </div>
+
+        <div class="notes-grid">
+            <!-- 您可以在此處添加卡片 -->
+            <div class="note-card">
+                <img src="./image/index_image/coming_soon.png" alt="建構中">
+            </div>
+        </div>
+    </main>
+ <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>網站導覽</h4>
+                <p>
+                    <a href="index.html">首頁</a>｜
+                    <a href="#">所有影片</a>｜
+                    <a href="#">所有筆記</a>｜
+                    <a href="index.html#about">關於我</a>｜
+                    <a href="Coming_soon.html">聯絡我</a>
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>在其他地方找到我</h4>
+                <!-- 社群連結 SVG 圖示 -->
+                <div class="footer-socials">
+                    <a href="https://www.youtube.com/" target="_blank" aria-label="YouTube">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.582,6.186c-0.23-0.86-0.908-1.538-1.768-1.768C18.254,4,12,4,12,4S5.746,4,4.186,4.418 c-0.86,0.23-1.538,0.908-1.768,1.768C2,7.746,2,12,2,12s0,4.254,0.418,5.814c0.23,0.86,0.908,1.538,1.768,1.768 C5.746,20,12,20,12,20s6.254,0,7.814-0.418c0.861-0.23,1.538-0.908,1.768-1.768C22,16.254,22,12,22,12S22,7.746,21.582,6.186z M10,15.464V8.536L16,12L10,15.464z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2c-2.717,0-3.056,0.01-4.122,0.06c-1.065,0.05-1.79,0.217-2.428,0.465c-0.66,0.255-1.214,0.588-1.77,1.144 c-0.556,0.556-0.89,1.11-1.144,1.77C2.277,6.21,2.11,6.935,2.06,8.002C2.01,9.066,2,9.305,2,12s0.01,2.934,0.06,4.002 c0.05,1.065,0.217,1.79,0.465,2.428c0.255,0.66,0.588,1.214,1.144,1.77c0.556,0.556,1.11,0.89,1.77,1.144 c0.638,0.248,1.363,0.415,2.428,0.465c1.066,0.05,1.405,0.06,4.122,0.06s3.056-0.01,4.122-0.06 c1.065-0.05,1.79-0.217,2.428-0.465c0.66-0.255,1.214-0.588,1.77-1.144c0.556-0.556,0.89-1.11,1.144-1.77 c0.248-0.638,0.415-1.363,0.465-2.428c0.05-1.066,0.06-1.405,0.06-4.122s-0.01-2.934-0.06-4.002 c-0.05-1.065-0.217-1.79-0.465-2.428c-0.255-0.66-0.588-1.214-1.77-1.144C20.088,3.11,19.534,2.777,18.874,2.522 c-0.638-0.248-1.363-0.415-2.428-0.465C15.356,2.01,15.017,2,12,2z M12,7c-2.761,0-5,2.239-5,5s2.239,5,5,5s5-2.239,5-5 S14.761,7,12,7z M12,15c-1.657,0-3-1.343-3-3s1.343-3,3-3s3,1.343,3,3S13.657,15,12,15z M16.804,6.116 c-0.596,0-1.08,0.484-1.08,1.08s0.484,1.08,1.08,1.08c0.596,0,1.08-0.484,1.08-1.08S17.401,6.116,16.804,6.116z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>版權資訊</h4>
+                <p>© 2026 Sam Chen. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
